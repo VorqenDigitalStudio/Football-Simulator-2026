@@ -17,8 +17,8 @@ jobs:
       - run: unzip -q "$(ls FootballSoccer2026*.zip | sort -V | tail -1)"
       - run: gradle assembleDebug --no-daemon
         working-directory: FootballSimulator2026Android
-      - run: cp FootballSimulator2026Android/app/build/outputs/apk/debug/app-debug.apk FootballSoccer2026-v1.4.apk
+      - run: cp FootballSimulator2026Android/app/build/outputs/apk/debug/app-debug.apk "$(ls FootballSoccer2026*.zip | sort -V | tail -1 | sed 's/zip$/apk/')"
       - uses: actions/upload-artifact@v4
         with:
-          name: FootballSoccer2026-v1.4
-          path: FootballSoccer2026-v1.4.apk
+          name: FootballSoccer2026-APK
+          path: '*.apk'
