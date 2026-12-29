@@ -14,10 +14,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - run: unzip -q fs2026.zip
+      - run: unzip -q "$(ls FootballSoccer2026*.zip | sort -V | tail -1)"
       - run: gradle assembleDebug --no-daemon
         working-directory: FootballSimulator2026Android
+      - run: cp FootballSimulator2026Android/app/build/outputs/apk/debug/app-debug.apk FootballSoccer2026-v1.4.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: FootballSimulator2026-APK
-          path: FootballSimulator2026Android/app/build/outputs/apk/debug/app-debug.apk
+          name: FootballSoccer2026-v1.4
+          path: FootballSoccer2026-v1.4.apk
